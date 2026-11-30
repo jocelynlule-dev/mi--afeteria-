@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café El Rincón | Cafetería & Panadería Local</title>
+    <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>☕ Café El Rincón</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#menu">Menú</a>
+            <a href="#contacto">Contacto</a>
+            <button id="btn-ver-carrito" class="btn-carrito">🛒 Pedido (<span id="contador-carrito">0</span>)</button>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <span id="estado-tienda" class="badge-estado">Verificando horario...</span>
+        <h2>El mejor café de especialidad en tu colonia</h2>
+        <p>Granos 100% mexicanos tostados artesanalmente y pan dulce recién horneado cada mañana.</p>
+        <a href="#menu" class="btn">Explorar Menú</a>
+    </section>
+
+    <section id="nosotros">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <div class="nosotros">
+            <img src="https://unsplash.com" alt="Interior de la cafetería">
+            <div class="nosotros-texto">
+                <h3>Pasión por el buen café desde 2020</h3>
+                <p>En <strong>Café El Rincón</strong> creemos que una buena taza de café puede cambiar tu día. Trabajamos directamente con productores de Veracruz y Chiapas para traerte granos frescos y de comercio justo.</p>
+                <p>Contamos con un espacio cómodo, Wi-Fi de alta velocidad y un ambiente tranquilo ideal para estudiar, trabajar o platicar con amigos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Nuestras Especialidades</h2>
+        
+        <!-- Botones de filtro con JavaScript -->
+        <div class="filtros">
+            <button class="btn-filtro activo" onclick="filtrarMenu('todos', this)">Todos</button>
+            <button class="btn-filtro" onclick="filtrarMenu('bebidas', this)">Bebidas</button>
+            <button class="btn-filtro" onclick="filtrarMenu('panaderia', this)">Panadería</button>
+        </div>
+
+        <div class="grid-productos" id="lista-productos">
+            <div class="card" data-categoria="bebidas">
+                <img src="https://unsplash.com" alt="Capuchino Artesanal">
+                <div class="card-info">
+                    <h3>Capuchino Artesanal</h3>
+                    <p>Espresso doble con leche vaporizada cremosa y un toque de cacao en polvo.</p>
+                    <span class="precio">$55 MXN</span>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Capuchino Artesanal', 55)">+ Agregar al pedido</button>
+                </div>
+            </div>
+
+            <div class="card" data-categoria="panaderia">
+                <img src="https://unsplash.com" alt="Croissant de Mantequilla">
+                <div class="card-info">
+                    <h3>Croissant Recién Horneado</h3>
+                    <p>Hojaldre crujiente elaborado con mantequilla 100% natural, horneado cada mañana.</p>
+                    <span class="precio">$40 MXN</span>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Croissant Recién Horneado', 40)">+ Agregar al pedido</button>
+                </div>
+            </div>
+
+            <div class="card" data-categoria="bebidas">
+                <img src="https://unsplash.com" alt="Cold Brew">
+                <div class="card-info">
+                    <h3>Cold Brew de la Casa</h3>
+                    <p>Café macerado en frío durante 18 horas, suave, refrescante y con notas a chocolate.</p>
+                    <span class="precio">$65 MXN</span>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Cold Brew de la Casa', 65)">+ Agregar al pedido</button>
+                </div>
+            </div>
+
+            <div class="card" data-categoria="panaderia">
+                <img src="https://unsplash.com" alt="Rol de Canela">
+                <div class="card-info">
+                    <h3>Rol de Canela Glaseado</h3>
+                    <p>Pan esponjoso con canela aromática y glaseado artesanal de queso crema.</p>
+                    <span class="precio">$48 MXN</span>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Rol de Canela Glaseado', 48)">+ Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+        <h2 class="section-title">Visítanos</h2>
+        <p>¡Te esperamos con una taza caliente lista para ti!</p>
+        <div class="info-contacto">
+            <div class="info-box">
+                <h3>📍 Dirección</h3>
+                <p>Av. Morelos #142, Col. Centro<br>Chimalhuacán, Estado de México</p>
+            </div>
+            <div class="info-box">
+                <h3>🕒 Horarios</h3>
+                <p>Todos los días: 7:30 AM - 9:30 PM</p>
+            </div>
+            <div class="info-box">
+                <h3>📞 Pedidos y WhatsApp</h3>
+                <p>Tel: 55 1234 5678<br>Instagram: @cafeelrincon.local</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ventana Modal del Carrito -->
+    <div id="modal-carrito" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" id="cerrar-carrito">&times;</span>
+            <h3>🛒 Tu Pedido para Recoger</h3>
+            <ul id="items-carrito"></ul>
+            <p class="total-texto">Total a pagar: <strong>$<span id="total-carrito">0</span> MXN</strong></p>
+            <div class="modal-botones">
+                <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar</button>
+                <button class="btn" onclick="confirmarPedido()">Confirmar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Café El Rincón. Todos los derechos reservados. | Proyecto Web HTML + CSS + JS</p>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>
+https://github.com/search?q=add+fille+language%3AJavaScript+language%3AJavaScript&type=repositories

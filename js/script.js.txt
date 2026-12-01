@@ -1,0 +1,113 @@
+// 1. Verificar horario en tiempo real al cargar la página
+document.addEventListener("DOMContentLoaded", () => {
+    verificarHorario();
+});
+
+function verificarHorario() {
+    const badge = document.getElementById("estado-tienda");
+    const horaActual = new Date().getHours();
+
+    // Abierto de 7:00 AM (7) a 9:30 PM (21)
+    if (horaActual >= 7 && horaActual < 21) {
+        badge.textContent = "🟢 Abierto ahora • ¡Ven por tu café!";
+        badge.style.color = "#a5d6a7";
+    } else {
+        badge.textContent = "🔴 Cerrado ahora • Abrimos a las 7:30 AM";
+        badge.style.color = "#ef9a9a";
+    }
+}
+
+// 2. Filtro interactivo del menú por categoría
+function filtrarMenu(categoria, botonSeleccionado) {
+    // Actualizar botón activo
+    const botones = document.querySelectorAll(".btn-filtro");
+    botones.forEach(btn => btn.classList.remove("activo"));
+    botonSeleccionado.classList.add("activo");
+
+    // Mostrar u ocultar tarjetas
+    const tarjetas = document.querySelectorAll(".card");
+    tarjetas.forEach(tarjeta => {
+        if (categoria === "todos" || tarjeta.dataset.categoria === categoria) {
+            tarjeta.style.display = "flex";
+        } else {
+            tarjeta.style.display = "none";
+        }
+    });
+}
+
+// 3. Lógica del Carrito de Pedidos
+let carrito = [];
+
+function agregarAlCarrito(nombre, precio) {
+    carrito.push({ nombre, precio });
+    actualizarCarritoUI();
+    
+    // Pequeña animación visual en el botón del carrito
+    const btnCarrito = document.getElementById("btn-ver-carrito");
+    btnCarrito.style.transform = "scale(1.15)";
+    setTimeout(() => {
+        btnCarrito.style.transform = "scale(1)";
+    }, 200);
+}
+
+function actualizarCarritoUI() {
+    const contador = document.getElementById("contador-carrito");
+    const listaItems = document.getElementById("items-carrito");
+    const totalElemento = document.getElementById("total-carrito");
+
+    contador.textContent = carrito.length;
+    listaItems.innerHTML = "";
+
+    let total = 0;
+
+    if (carrito.length === 0) {
+        listaItems.innerHTML = "<li>Tu pedido está vacío.</li>";
+    } else {
+        carrito.forEach((item, index) => {
+            total += item.precio;
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <span>${item.nombre}</span>
+                <span>$${item.precio} MXN</span>
+            `;
+            listaItems.appendChild(li);
+        });
+    }
+
+    totalElemento.textContent = total;
+}
+
+function vaciarCarrito() {
+    carrito = [];
+    actualizarCarritoUI();
+}
+
+function confirmarPedido() {
+    if (carrito.length === 0) {
+        alert("Agrega al menos un producto antes de confirmar tu pedido.");
+        return;
+    }
+    alert("¡Gracias por tu pedido! ☕ En 15 minutos estará listo para recoger en Café El Rincón.");
+    vaciarCarrito();
+    modal.style.display = "none";
+}
+
+// 4. Control de apertura y cierre de la ventana Modal
+const modal = document.getElementById("modal-carrito");
+const btnAbrir = document.getElementById("btn-ver-carrito");
+const btnCerrar = document.getElementById("cerrar-carrito");
+
+btnAbrir.onclick = () => {
+    actualizarCarritoUI();
+    modal.style.display = "flex";
+};
+
+btnCerrar.onclick = () => {
+    modal.style.display = "none";
+};
+
+window.onclick = (evento) => {
+    if (evento.target === modal) {
+        modal.style.display = "none";
+    }
+};
